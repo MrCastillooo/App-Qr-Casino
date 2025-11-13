@@ -1,0 +1,222 @@
+/* static/css/style.css */
+
+/* * Tema: Dashboard Oscuro (con acento Salmón)
+ * - CON EFECTOS Y CORRECCIÓN DEFINITIVA DE TEXTO
+ */
+
+:root {
+  --color-negro: #1f1d2b;
+  --color-negro-card: #2c2a3e;
+  --color-texto: #f5f5f5;
+  --color-texto-placeholder: #888;
+  --color-azul: #007bff;
+  --color-salmon: #eb7521;
+  --color-rojo: #dc3545;
+}
+
+body {
+  background-color: var(--color-negro) !important;
+  color: var(--color-texto) !important;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Títulos y Navbar --- */
+.navbar-dark {
+  background-color: var(--color-negro-card) !important;
+  border-bottom: 1px solid #3a384f;
+}
+.navbar-brand {
+  font-weight: bold;
+  color: var(--color-texto) !important; 
+  text-shadow: none; 
+}
+h1, h2, h3 {
+  color: var(--color-texto);
+  text-shadow: none;
+}
+
+/* --- Tarjetas (Cards) de Bootstrap --- */
+.card {
+  background-color: var(--color-negro-card);
+  border: 1px solid #3a384f; 
+  margin-bottom: 1.5rem;
+  transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+.card-title {
+  color: var(--color-salmon);
+  font-weight: bold;
+}
+.card-header {
+  background-color: #3a384f;
+  border-bottom: 1px solid var(--color-negro);
+}
+
+/* --- Botones --- */
+.btn {
+  border-radius: 0.3rem;
+  transition: transform 0.1s ease-in-out, box-shadow 0.2s ease-out;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+.btn:active {
+  transform: translateY(0px);
+}
+
+.btn-primary {
+  background-color: var(--color-azul);
+  border-color: var(--color-azul);
+  color: var(--color-texto);
+  font-weight: bold;
+}
+.btn-primary:hover {
+  background-color: #0069d9; 
+  border-color: #0062cc;
+  color: var(--color-texto);
+}
+
+.btn-secondary {
+  background-color: var(--color-salmon);
+  border-color: var(--color-salmon);
+  color: var(--color-negro);
+  font-weight: bold;
+}
+.btn-secondary:hover {
+  background-color: #d16a1e;
+  border-color: #c0611b;
+  color: var(--color-negro);
+}
+
+/* --- Formularios (CORRECCIÓN LETRAS BLANCAS) --- */
+.form-control,
+.form-control:focus {
+  background-color: #333 !important;
+  border: 1px solid #3a384f;
+  color: var(--color-texto) !important; /* Letras blancas */
+  box-shadow: none !important;
+}
+
+.form-control::placeholder {
+  color: var(--color-texto-placeholder) !important;
+  opacity: 1;
+}
+
+.input-group-text {
+  background-color: #3a384f;
+  border: 1px solid #3a384f;
+  color: var(--color-salmon);
+  font-weight: bold;
+}
+
+.form-control:focus,
+.input-group:focus-within .input-group-text {
+  border-color: var(--color-azul);
+  box-shadow: 0 0 8px var(--color-azul) !important;
+}
+
+/* * ESTA ES LA CORRECCIÓN DEFINITIVA PARA EL TEXTO NEGRO 
+ * Le decimos al Autocompletar del navegador que use nuestras reglas.
+ */
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--color-texto) !important; /* Texto blanco */
+  -webkit-box-shadow: 0 0 0px 1000px #333 inset !important; /* Fondo oscuro */
+  transition: background-color 5000s ease-in-out 0s; /* Hack para que se mantenga */
+}
+
+
+/* Alertas de error */
+.alert-danger {
+  background-color: var(--color-rojo);
+  color: var(--color-texto);
+  border-color: var(--color-rojo);
+  font-weight: bold;
+}
+
+/* Correcciones de color de texto (para <p> y <label>) */
+.card-body p,
+.form-label {
+  color: var(--color-texto) !important;
+}
+
+/* --- Estilos para la TABLA de POZOS --- */
+.table {
+  --bs-table-bg: var(--color-negro-card);
+  --bs-table-border-color: #3a384f;
+  --bs-table-color: var(--color-texto);
+  --bs-table-striped-bg: #333;
+  --bs-table-striped-color: var(--color-texto);
+  --bs-table-hover-bg: #4a485f;
+  --bs-table-hover-color: var(--color-texto);
+  
+  thead th {
+    color: var(--color-salmon);
+  }
+}
+.table-hover tbody tr {
+  transition: background-color 0.2s ease-out;
+}
+
+/* --- Estilos para BOTONES de ACCIÓN (Editar/Eliminar) --- */
+.btn-accion {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+  margin-right: 5px;
+  font-weight: bold;
+  
+  /* Clave para alinear icono y texto */
+  display: inline-flex;
+  align-items: center;
+  gap: 5px; /* Espacio entre icono y texto */
+  
+  /* Transición suave */
+  transition: all 0.2s ease-in-out;
+}
+
+/* --- Botón Editar (Contorno Azul) --- */
+.btn-outline-editar {
+  color: var(--color-azul);
+  border: 1px solid var(--color-azul);
+}
+.btn-outline-editar:hover {
+  background-color: var(--color-azul);
+  color: var(--color-texto); /* Texto blanco al pasar el mouse */
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,123,255,0.3);
+}
+
+/* --- Botón Eliminar (Contorno Rojo) --- */
+.btn-outline-eliminar {
+  color: var(--color-rojo);
+  border: 1px solid var(--color-rojo);
+}
+.btn-outline-eliminar:hover {
+  background-color: var(--color-rojo);
+  color: var(--color-texto); /* Texto blanco al pasar el mouse */
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(220,53,69,0.3);
+}
+
+.form-label,
+label {
+  color: var(--color-texto) !important; /* ¡Blancas! */
+  font-weight: 500; /* Un poco más gruesas para que destaquen */
+  opacity: 1 !important; /* Quitamos cualquier opacidad que tuvieran */
+}

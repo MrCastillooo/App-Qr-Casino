@@ -1,0 +1,53 @@
+{% extends 'docs_app/base.html' %}
+
+{% block title %}Lista de Documentos{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-12">
+    <h1 class="mb-4">Premios Máximos</h1>
+  </div>
+</div>
+
+<div class="row">
+  {% for doc in documentos %}
+    <div class="col-md-6 col-lg-4">
+      <div class="card shadow-lg">
+        <div class="card-body">
+          <h5 class="card-title">{{ doc.titulo }}</h5>
+          <p class="card-text">{{ doc.descripcion|default:"Sin descripción." }}</p>
+          
+          <button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#qrModal-{{ doc.pk }}">
+            Ver QR 📱
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal fade" id="qrModal-{{ doc.pk }}" tabindex="-1" aria-labelledby="qrModalLabel-{{ doc.pk }}" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" style="background-color: #f0f0f0; color: #1a1a1a;">
+          <div class="modal-header">
+            <h5 class="modal-title" id="qrModalLabel-{{ doc.pk }}" style="color: #1a1a1a;">QR para: {{ doc.titulo }}</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body text-center">
+            <p>Escanea este código para acceder al documento (pedirá contraseña):</p>
+            <img src="{% url 'generate_qr' doc.pk %}" alt="Código QR para {{ doc.titulo }}" class="img-fluid">
+            <p class="mt-2">
+              <small class="text-muted">URL: <code>{{ base_url }}doc/{{ doc.pk }}/</code></small>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  {% empty %}
+    <div class="col-12">
+      <div class="alert alert-info" style="background-color: #333; border-color: var(--color-morado);">
+        No hay documentos todavía. ¡Sube el primero desde el <a href="/admin/">panel de admin</a>!
+      </div>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}
